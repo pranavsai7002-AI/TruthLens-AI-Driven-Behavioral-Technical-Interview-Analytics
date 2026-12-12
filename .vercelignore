@@ -1,0 +1,16 @@
+venv/
+.venv/
+__pycache__/
+.pytest_cache/
+model/
+TruthLens_Submission/
+dev/
+docs/
+data/
+reports/
+tests/
+supabase/
+*.keras
+*.npz
+*.db
+*.sqlite*
