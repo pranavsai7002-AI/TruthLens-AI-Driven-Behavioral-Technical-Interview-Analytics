@@ -1,0 +1,25 @@
+# ============================================================================
+# TruthLens Production Backend Dependencies (Render Free-Tier Optimized)
+# Runs the existing CNN-BiLSTM + SE Attention + Temporal Attention model
+# cleanly inside Render's 512 MB RAM ceiling without TensorFlow/DeepFace bloat.
+# ============================================================================
+
+# Core Web Framework & ASGI Production Server
+fastapi>=0.110.0,<1.0.0
+uvicorn[standard]>=0.29.0,<1.0.0
+gunicorn>=21.2.0,<24.0.0
+python-multipart>=0.0.9
+pydantic>=2.6.0,<3.0.0
+
+# WebSockets & HTTP Client (Supabase Auth, PostgREST, Storage)
+websockets>=12.0
+httpx>=0.27.0,<1.0.0
+
+# AI Inference & Computer Vision (CNN-BiLSTM + SE Attention via NumPy + OpenCV 4.x)
+numpy>=1.24.0,<3.0.0
+opencv-python-headless>=4.8.0,<5.0.0
+Pillow>=10.0.0
+
+# Utilities & PDF Report Generation
+python-dotenv>=1.0.0
+reportlab>=4.0.0

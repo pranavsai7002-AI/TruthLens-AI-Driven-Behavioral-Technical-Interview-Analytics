@@ -1,0 +1,10 @@
+# ============================================================================
+# Optional Full-ML Dependencies (Local Development / GPU / >2 GB RAM Hosts)
+# NOT for Render Free Tier (512 MB RAM). Render uses requirements.txt.
+# ============================================================================
+-r requirements.txt
+
+deepface>=0.0.86
+tensorflow-cpu>=2.16.1
+tf-keras
+mediapipe>=0.10.0
