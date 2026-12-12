@@ -45,6 +45,8 @@ service-account*.json
 # Frontend
 frontend/node_modules/
 frontend/build/
+.vercel/
+frontend/.vercel/
 
 # OS & Logs
 .DS_Store
