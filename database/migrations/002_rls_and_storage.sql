@@ -261,3 +261,21 @@ CREATE POLICY "profile_assets_owner_all"
         bucket_id = 'profile-assets'
         AND (storage.foldername(name))[1] = auth.uid()::text
     );
+
+-- ----------------------------------------------------------------------------
+-- 8. ROLE GRANTS (PostgREST access; row-level isolation enforced by RLS)
+-- ----------------------------------------------------------------------------
+GRANT USAGE ON SCHEMA public TO postgres, anon, authenticated, service_role;
+
+GRANT ALL ON ALL TABLES IN SCHEMA public TO postgres, service_role;
+GRANT ALL ON ALL SEQUENCES IN SCHEMA public TO postgres, service_role;
+GRANT ALL ON ALL FUNCTIONS IN SCHEMA public TO postgres, service_role;
+
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO authenticated;
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO authenticated;
+GRANT EXECUTE ON FUNCTION public.is_session_interviewer(UUID) TO authenticated;
+GRANT EXECUTE ON FUNCTION public.is_session_participant(UUID) TO authenticated;
+
+REVOKE ALL ON public.users, public.interview_sessions, public.interview_questions,
+    public.emotion_analytics, public.interview_results, public.interview_reports
+    FROM anon;
