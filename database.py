@@ -159,9 +159,16 @@ class SupabaseAdapter:
     def _service_headers(self, extra: Optional[Dict[str, str]] = None) -> Dict[str, str]:
         headers = {
             "apikey": self.service_role_key,
-            "Authorization": f"Bearer {self.service_role_key}",
             "Content-Type": "application/json",
         }
+        # Only legacy 3-part JWT service_role keys belong in Authorization Bearer.
+        # Modern Supabase opaque keys (sb_secret_...) must be sent via apikey only.
+        if (
+            self.service_role_key
+            and self.service_role_key.count(".") == 2
+            and not self.service_role_key.startswith("sb_")
+        ):
+            headers["Authorization"] = f"Bearer {self.service_role_key}"
         if extra:
             headers.update(extra)
         return headers
@@ -877,12 +884,10 @@ class SupabaseAdapter:
 
         upload_res = self._http.post(
             f"{self.url}/storage/v1/object/{self.storage_bucket}/{file_path}",
-            headers={
-                "apikey": self.service_role_key,
-                "Authorization": f"Bearer {self.service_role_key}",
+            headers=self._service_headers({
                 "Content-Type": "application/pdf",
                 "x-upsert": "true",
-            },
+            }),
             content=pdf_bytes,
         )
         if upload_res.status_code not in (200, 201):

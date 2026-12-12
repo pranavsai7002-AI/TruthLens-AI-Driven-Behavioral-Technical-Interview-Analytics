@@ -371,6 +371,17 @@ def test_supabase_adapter_http_protocol():
     assert "token=abc" in signed
     assert any("/storage/v1/object/interview-reports/" in url for _, url in calls)
 
+    # Verify header handling for both modern sb_secret_* keys and legacy JWT keys
+    modern_adapter = database.SupabaseAdapter("https://demo.supabase.co", "sb_publishable_123", "sb_secret_456")
+    modern_hdrs = modern_adapter._service_headers()
+    assert modern_hdrs["apikey"] == "sb_secret_456"
+    assert "Authorization" not in modern_hdrs
+
+    jwt_adapter = database.SupabaseAdapter("https://demo.supabase.co", "eyJ.a.b", "eyJ.c.d")
+    jwt_hdrs = jwt_adapter._service_headers()
+    assert jwt_hdrs["apikey"] == "eyJ.c.d"
+    assert jwt_hdrs["Authorization"] == "Bearer eyJ.c.d"
+
 
 def test_session_expiration_anti_hijack_and_cors(client_env: TestClient, monkeypatch):
     # Sign up interviewer & two candidates
